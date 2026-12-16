@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>VELOURA LUXE — Luxury Hair, Skin & Bridal Beauty Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b090a;
+      --surface: #151113;
+      --surface-2: #1f191c;
+      --champagne: #e8be6f;
+      --rose: #f3c6bd;
+      --champagne-soft: rgba(232, 190, 111, 0.14);
+      --champagne-border: rgba(232, 190, 111, 0.32);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #ffffff;
+      --muted: #a89f9c;
+      --soft: #e2dad7;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', sans-serif; }
+    body {
+      background:
+        radial-gradient(circle at 86% 6%, rgba(232, 190, 111, 0.13), transparent 38%),
+        radial-gradient(circle at 12% 50%, rgba(243, 198, 189, 0.07), transparent 42%),
+        var(--bg);
+      overflow-x: hidden;
+      line-height: 1.55;
+    }
+
+    .demo-ribbon {
+      background: #161113; border-bottom: 1px solid var(--champagne-border);
+      padding: 6px 14px; text-align: center; font-size: 0.72rem; color: var(--soft);
+    }
+    .demo-ribbon a { color: var(--champagne); font-weight: 800; text-decoration: none; }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 9, 10, 0.86); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1140px; margin: 0 auto; padding: 14px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .logo {
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem;
+      letter-spacing: 0.14em; color: #fff; text-decoration: none;
+      display: flex; align-items: center; gap: 9px;
+    }
+    .logo-gem {
+      width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--champagne);
+      display: grid; place-items: center; color: var(--champagne); font-size: 0.9rem;
+    }
+    .nav-links { display: flex; gap: 20px; }
+    .nav-links a { color: var(--soft); text-decoration: none; font-size: 0.84rem; font-weight: 600; }
+    .nav-links a:hover { color: var(--champagne); }
+    @media (max-width: 760px) { .nav-links { display: none; } }
+
+    .btn-luxe {
+      background: linear-gradient(135deg, var(--champagne), #f5d693);
+      color: #0b090a; border: none; border-radius: 999px;
+      padding: 11px 20px; font-weight: 800; font-size: 0.8rem; letter-spacing: 0.05em;
+      text-transform: uppercase; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: 0.25s; box-shadow: 0 8px 24px rgba(232, 190, 111, 0.24);
+    }
+    .btn-luxe:hover { transform: translateY(-2px); }
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.04); color: #fff; border: 1px solid var(--border);
+      border-radius: 999px; padding: 11px 20px; font-weight: 700; font-size: 0.82rem;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      cursor: pointer; transition: 0.25s;
+    }
+    .btn-ghost:hover { border-color: var(--champagne); color: var(--champagne); }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 18px; }
+
+    /* Hero */
+    .hero { padding: 46px 0 32px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--champagne-soft); border: 1px solid var(--champagne-border);
+      color: var(--champagne); padding: 6px 14px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif; font-size: clamp(2.15rem, 5.6vw, 3.9rem);
+      line-height: 1.03; font-weight: 800; margin-bottom: 16px;
+    }
+    .hero h1 span { color: var(--champagne); }
+    .hero p { color: var(--muted); max-width: 600px; font-size: 1rem; margin-bottom: 24px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
+
+    .stats-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px;
+    }
+    .stats-strip strong { display: block; font-family: 'Syne', sans-serif; font-size: 1.4rem; color: var(--champagne); }
+    .stats-strip span { font-size: 0.78rem; color: var(--muted); }
+
+    /* Scrolling Marquee */
+    .marquee-wrap {
+      margin: 26px 0 44px; padding: 15px 0;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,0.015); overflow: hidden; user-select: none;
+    }
+    .marquee-line { display: flex; white-space: nowrap; width: max-content; }
+    .marquee-line.left { animation: scrollLeft 31s linear infinite; margin-bottom: 6px; }
+    .marquee-line.right { animation: scrollRight 35s linear infinite; }
+    .marquee-item {
+      font-family: 'Syne', sans-serif; font-size: clamp(1.2rem, 2.8vw, 1.9rem);
+      font-weight: 800; text-transform: uppercase; padding-right: 24px; color: rgba(255,255,255,0.9);
+    }
+    .marquee-item.stroke { color: transparent; -webkit-text-stroke: 1px rgba(232, 190, 111, 0.55); }
+    .marquee-item b { color: var(--champagne); margin-left: 18px; }
+    @keyframes scrollLeft { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    @keyframes scrollRight { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+
+    .sec { padding: 24px 0 44px; }
+    .sec-tag { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.16em; color: var(--champagne); text-transform: uppercase; margin-bottom: 4px; }
+    .sec-title { font-family: 'Syne', sans-serif; font-size: clamp(1.45rem, 3.2vw, 2.1rem); font-weight: 800; margin-bottom: 18px; }
+
+    /* Interactive Tools: Before/After + Service Price Estimator */
+    .luxe-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 840px) { .luxe-grid { grid-template-columns: 1fr; } }
+
+    .luxe-card {
+      background: linear-gradient(180deg, #191416 0%, #110d0f 100%);
+      border: 1px solid var(--champagne-border); border-radius: var(--radius); padding: 24px;
+    }
+    .luxe-card h3 { font-family: 'Syne', sans-serif; font-size: 1.25rem; margin-bottom: 6px; }
+    .luxe-card > p { font-size: 0.85rem; color: var(--muted); margin-bottom: 16px; }
+
+    /* Before/After Slider */
+    .ba-stage {
+      position: relative; width: 100%; height: 210px; border-radius: 14px;
+      overflow: hidden; border: 1px solid var(--champagne-border); user-select: none;
+    }
+    .ba-side {
+      position: absolute; inset: 0; padding: 16px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .ba-after {
+      background: linear-gradient(135deg, #3c2a12 0%, #7d571c 55%, #24190c 100%);
+      align-items: flex-end; text-align: right;
+    }
+    .ba-before {
+      background: linear-gradient(135deg, #1d1a1c 0%, #332d30 100%);
+      width: 50%; border-right: 2px solid var(--champagne); overflow: hidden;
+    }
+    .ba-pill {
+      padding: 4px 10px; border-radius: 6px; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em;
+    }
+    .ba-before .ba-pill { background: rgba(255,255,255,0.14); color: #fff; }
+    .ba-after .ba-pill { background: var(--champagne); color: #0b090a; }
+    .ba-knob {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 36px; height: 36px; border-radius: 50%; background: var(--champagne);
+      color: #0b090a; font-weight: 900; display: grid; place-items: center;
+      box-shadow: 0 0 18px rgba(0,0,0,0.7); pointer-events: none;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--champagne); margin-top: 12px; cursor: pointer; }
+
+    /* Service Price Estimator */
+    .srv-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 16px; }
+    @media (max-width: 480px) { .srv-chips { grid-template-columns: 1fr; } }
+    .srv-toggle {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--soft);
+      padding: 10px 12px; border-radius: 12px; font-size: 0.8rem; font-weight: 600;
+      text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+      transition: 0.2s;
+    }
+    .srv-toggle.active { background: var(--champagne-soft); border-color: var(--champagne); color: var(--champagne); }
+
+    .est-summary {
+      background: #0b090a; border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    }
+    .est-total { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--champagne); }
+
+    /* Stylist Profiles */
+    .stylists-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 820px) { .stylists-grid { grid-template-columns: 1fr; } }
+    .stylist-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .stylist-badge {
+      width: 52px; height: 52px; border-radius: 50%; background: var(--champagne-soft);
+      border: 1px solid var(--champagne-border); display: grid; place-items: center;
+      font-family: 'Syne', sans-serif; font-weight: 800; color: var(--champagne); margin-bottom: 14px;
+    }
+
+    /* Form & Reviews */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 620px) { .form-grid { grid-template-columns: 1fr; } }
+    .input, select {
+      width: 100%; background: #0b090a; border: 1px solid var(--border); color: #fff;
+      padding: 12px 14px; border-radius: 12px; font-family: inherit; font-size: 0.88rem; outline: none;
+    }
+    .input:focus, select:focus { border-color: var(--champagne); }
+
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 780px) { .reviews-grid { grid-template-columns: 1fr; } }
+    .review-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+
+    .float-bar { position: fixed; bottom: 16px; right: 16px; z-index: 60; display: flex; gap: 10px; }
+    .float-btn {
+      padding: 12px 16px; border-radius: 999px; font-weight: 800; font-size: 0.78rem;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 7px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.6);
+    }
+    .float-call { background: #1f191c; color: #fff; border: 1px solid var(--champagne-border); }
+    .float-wa { background: #25D366; color: #0b090a; }
+
+    footer { border-top: 1px solid var(--border); padding: 28px 0 84px; color: var(--muted); font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+
+  <div class="demo-ribbon">
+    LIVE SALON WEBSITE DEMO • Built by <a href="https://inkvedastudio.vercel.app" target="_blank" rel="noopener">INK VEDA STUDIO</a>
+  </div>
+
+  <header>
+    <div class="nav">
+      <a href="#" class="logo">
+        <span class="logo-gem">❖</span>
+        VELOURA LUXE
+      </a>
+      <nav class="nav-links">
+        <a href="#makeover">Before/After &amp; Estimator</a>
+        <a href="#stylists">Senior Stylists</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#book">Book Salon</a>
+      </nav>
+      <a href="#book" class="btn-luxe">Book Appointment</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">● Luxury Hair, Skin &amp; Bridal Beauty Studio</div>
+      <h1>ELEVATE YOUR <span>SIGNATURE GLOW</span></h1>
+      <p>Bespoke hair transformations, clinical HydraFacials, and editorial bridal makeovers crafted by award-winning beauty artists.</p>
+      <div class="hero-actions">
+        <a href="#makeover" class="btn-luxe">Estimate Salon Package →</a>
+        <a href="#stylists" class="btn-ghost">Meet Our Stylists</a>
+      </div>
+      <div class="stats-strip">
+        <div><strong>4.9 ★</strong><span>640+ Happy Clients</span></div>
+        <div><strong>100%</strong><span>Authentic Luxury Brands</span></div>
+        <div><strong>10% OFF</strong><span>Combo Beauty Packages</span></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee-line left">
+      <span class="marquee-item">KERATIN &amp; BOTOX HAIR SPA<b>❖</b></span>
+      <span class="marquee-item stroke">BRIDAL HD &amp; AIRBRUSH MAKEUP<b>❖</b></span>
+      <span class="marquee-item">HYDRAFACIAL SKIN GLOW<b>❖</b></span>
+      <span class="marquee-item stroke">GEL NAIL EXTENSIONS<b>❖</b></span>
+      <span class="marquee-item">KERATIN &amp; BOTOX HAIR SPA<b>❖</b></span>
+      <span class="marquee-item stroke">BRIDAL HD &amp; AIRBRUSH MAKEUP<b>❖</b></span>
+      <span class="marquee-item">HYDRAFACIAL SKIN GLOW<b>❖</b></span>
+      <span class="marquee-item stroke">GEL NAIL EXTENSIONS<b>❖</b></span>
+    </div>
+    <div class="marquee-line right">
+      <span class="marquee-item stroke">BEFORE &amp; AFTER TRANSFORMATIONS<b>❖</b></span>
+      <span class="marquee-item">INSTANT SERVICE ESTIMATOR<b>❖</b></span>
+      <span class="marquee-item stroke">WHATSAPP SLOT BOOKING<b>❖</b></span>
+      <span class="marquee-item">BRIDAL TRIALS AVAILABLE<b>❖</b></span>
+      <span class="marquee-item stroke">BEFORE &amp; AFTER TRANSFORMATIONS<b>❖</b></span>
+      <span class="marquee-item">INSTANT SERVICE ESTIMATOR<b>❖</b></span>
+      <span class="marquee-item stroke">WHATSAPP SLOT BOOKING<b>❖</b></span>
+      <span class="marquee-item">BRIDAL TRIALS AVAILABLE<b>❖</b></span>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- INTERACTIVE BEFORE/AFTER SLIDER & PRICE ESTIMATOR -->
+    <section class="sec" id="makeover">
+      <div class="sec-tag">Interactive Salon Experience</div>
+      <h2 class="sec-title">Makeover Slider &amp; Service Price Estimator</h2>
+
+      <div class="luxe-grid">
+        <!-- BEFORE / AFTER SLIDER -->
+        <div class="luxe-card">
+          <h3>1. Before / After Transformation</h3>
+          <p>Drag the slider to compare frizzy hair before vs. Keratin Gloss finish.</p>
+
+          <div class="ba-stage">
+            <div class="ba-side ba-after">
+              <span class="ba-pill">AFTER • SILK KERATIN</span>
+              <div style="font-size:0.82rem; color:#fff; max-width:170px;">Mirror-shine smoothness, zero frizz for up to 5 months.</div>
+            </div>
+            <div class="ba-side ba-before" id="ba-before">
+              <span class="ba-pill">BEFORE</span>
+              <div style="font-size:0.82rem; color:var(--soft); max-width:160px;">Dry, heat-damaged &amp; unmanageable texture.</div>
+            </div>
+            <div class="ba-knob" id="ba-knob">↔</div>
+          </div>
+          <input type="range" id="ba-slider" min="10" max="90" value="50" aria-label="Before and after slider" />
+        </div>
+
+        <!-- INTERACTIVE SERVICE PRICE ESTIMATOR -->
+        <div class="luxe-card">
+          <h3>2. Interactive Service Price Estimator</h3>
+          <p>Select multiple treatments to calculate your package &amp; duration.</p>
+
+          <div class="srv-chips" id="salon-picker">
+            <button type="button" class="srv-toggle active" data-name="Haircut & Blowdry" data-price="799" data-mins="45">
+              <span>Haircut &amp; Blowdry</span><strong>₹799</strong>
+            </button>
+            <button type="button" class="srv-toggle" data-name="Moroccan Hair Spa" data-price="1499" data-mins="60">
+              <span>Moroccan Hair Spa</span><strong>₹1,499</strong>
+            </button>
+            <button type="button" class="srv-toggle" data-name="7-Step HydraFacial" data-price="2499" data-mins="75">
+              <span>7-Step HydraFacial</span><strong>₹2,499</strong>
+            </button>
+            <button type="button" class="srv-toggle" data-name="Keratin Smooth Therapy" data-price="3999" data-mins="150">
+              <span>Keratin Therapy</span><strong>₹3,999</strong>
+            </button>
+            <button type="button" class="srv-toggle" data-name="Gel Nail Extensions" data-price="1299" data-mins="60">
+              <span>Gel Nail Art</span><strong>₹1,299</strong>
+            </button>
+            <button type="button" class="srv-toggle" data-name="Party HD Makeup" data-price="2999" data-mins="90">
+              <span>Party HD Makeup</span><strong>₹2,999</strong>
+            </button>
+          </div>
+
+          <div class="est-summary">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div style="font-size:0.74rem; color:var(--muted); text-transform:uppercase; font-weight:700;">Estimated Package Total</div>
+                <div class="est-total" id="salon-est-price">₹799</div>
+              </div>
+              <div style="text-align:right; font-size:0.8rem; color:var(--rose);" id="salon-est-time">~45 mins</div>
+            </div>
+            <button type="button" class="btn-luxe" style="width:100%; margin-top:10px;" onclick="sendEstimateToBooking()">Book Selected Services ↓</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MULTIPLE STYLIST PROFILES -->
+    <section class="sec" id="stylists">
+      <div class="sec-tag">Creative Beauty Team</div>
+      <h2 class="sec-title">Meet Our Senior Stylists</h2>
+
+      <div class="stylists-grid">
+        <article class="stylist-card">
+          <div>
+            <div class="stylist-badge">MK</div>
+            <h3 style="font-size:1.08rem; margin-bottom:3px;">Meera Kapoor</h3>
+            <div style="color:var(--champagne); font-size:0.8rem; font-weight:700; margin-bottom:8px;">Creative Hair Director • 10 Yrs Exp</div>
+            <p style="font-size:0.82rem; color:var(--muted); margin-bottom:16px;">Master of balayage, keratin smoothing, and precision layered haircuts tailored to face shape.</p>
+          </div>
+          <button type="button" class="btn-luxe" onclick="chooseStylist('Meera Kapoor (Hair Director)')">Book with Meera →</button>
+        </article>
+
+        <article class="stylist-card">
+          <div>
+            <div class="stylist-badge">SR</div>
+            <h3 style="font-size:1.08rem; margin-bottom:3px;">Simran Rathore</h3>
+            <div style="color:var(--champagne); font-size:0.8rem; font-weight:700; margin-bottom:8px;">Senior Bridal &amp; HD Makeup Artist</div>
+            <p style="font-size:0.82rem; color:var(--muted); margin-bottom:16px;">Known for luminous, sweat-proof bridal skin finishes and traditional-meets-modern bridal styling.</p>
+          </div>
+          <button type="button" class="btn-luxe" onclick="chooseStylist('Simran Rathore (Bridal Artist)')">Book with Simran →</button>
+        </article>
+
+        <article class="stylist-card">
+          <div>
+            <div class="stylist-badge">NT</div>
+            <h3 style="font-size:1.08rem; margin-bottom:3px;">Nidhi Tripathy</h3>
+            <div style="color:var(--champagne); font-size:0.8rem; font-weight:700; margin-bottom:8px;">Aesthetician &amp; Nail Specialist</div>
+            <p style="font-size:0.82rem; color:var(--muted); margin-bottom:16px;">Certified in HydraFacial protocols, bridal pre-glow facials, and custom chrome gel nail extensions.</p>
+          </div>
+          <button type="button" class="btn-luxe" onclick="chooseStylist('Nidhi Tripathy (Skin & Nails)')">Book with Nidhi →</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="sec" id="reviews">
+      <div class="sec-tag">Client Love</div>
+      <h2 class="sec-title">Rated 4.9★ Across 640+ Visits</h2>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div style="color:var(--champagne); margin-bottom:6px;">★★★★★</div>
+          <p style="font-size:0.86rem; color:var(--soft); margin-bottom:8px;">"Booked my keratin &amp; HydraFacial combo right from the price calculator. Zero hidden charges and gorgeous results!"</p>
+          <strong style="font-size:0.8rem; color:var(--champagne);">— Anushka Panda</strong>
+        </div>
+        <div class="review-card">
+          <div style="color:var(--champagne); margin-bottom:6px;">★★★★★</div>
+          <p style="font-size:0.86rem; color:var(--soft); margin-bottom:8px;">"Simran did my engagement makeup and it stayed flawless for 12 hours. Super easy WhatsApp slot confirmation."</p>
+          <strong style="font-size:0.8rem; color:var(--champagne);">— Ritika Swain</strong>
+        </div>
+        <div class="review-card">
+          <div style="color:var(--champagne); margin-bottom:6px;">★★★★★</div>
+          <p style="font-size:0.86rem; color:var(--soft); margin-bottom:8px;">"Luxury ambience, spotless hygiene, and Meera gave me the best haircut I've had in years."</p>
+          <strong style="font-size:0.8rem; color:var(--champagne);">— Shreya Bose</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONLINE APPOINTMENT ENQUIRY FORM -->
+    <section class="sec" id="book">
+      <div class="luxe-card">
+        <div class="sec-tag">Instant WhatsApp Booking</div>
+        <h2 class="sec-title" style="margin-bottom:8px;">Reserve Your Salon Appointment</h2>
+        <p>Select your services, preferred stylist, and date/time—your booking details open straight in WhatsApp.</p>
+
+        <form id="salon-form">
+          <div class="form-grid" style="margin-bottom:12px;">
+            <input type="text" id="s-name" class="input" placeholder="Your Full Name *" required />
+            <input type="tel" id="s-phone" class="input" placeholder="WhatsApp Number *" required />
+          </div>
+          <div class="form-grid" style="margin-bottom:12px;">
+            <input type="text" id="s-services" class="input" value="Haircut & Blowdry (₹799)" placeholder="Selected Services" />
+            <select id="s-stylist">
+              <option value="Any Available Stylist">Stylist: Any Available Stylist</option>
+              <option value="Meera Kapoor (Hair Director)">Stylist: Meera Kapoor (Hair Director)</option>
+              <option value="Simran Rathore (Bridal Artist)">Stylist: Simran Rathore (Bridal Artist)</option>
+              <option value="Nidhi Tripathy (Skin & Nails)">Stylist: Nidhi Tripathy (Skin &amp; Nails)</option>
+            </select>
+          </div>
+          <div class="form-grid" style="margin-bottom:14px;">
+            <input type="date" id="s-date" class="input" required />
+            <select id="s-time">
+              <option value="Morning (10:30 AM – 01:30 PM)">Slot: Morning (10:30 AM – 01:30 PM)</option>
+              <option value="Afternoon (02:00 PM – 05:30 PM)">Slot: Afternoon (02:00 PM – 05:30 PM)</option>
+              <option value="Evening (06:00 PM – 08:30 PM)">Slot: Evening (06:00 PM – 08:30 PM)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-luxe" style="width:100%;">Confirm Booking via WhatsApp →</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px;">
+      <span>© 2026 VELOURA LUXE SALON &amp; BRIDAL STUDIO • Open Daily 10 AM – 9 PM</span>
+      <span>Demo Website by <strong style="color:var(--champagne);">INK VEDA</strong> • inkvedastudio.vercel.app</span>
+    </div>
+  </footer>
+
+  <div class="float-bar">
+    <a href="tel:+918594822012" class="float-btn float-call">📞 Call Salon</a>
+    <a href="https://wa.me/918594822012?text=Hi%20Veloura%20Luxe%20Salon%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener" class="float-btn float-wa">💬 WhatsApp</a>
+  </div>
+
+  <script>
+    const SALON_WA = "918594822012";
+
+    // Before/After Slider
+    document.getElementById("ba-slider").oninput = (e) => {
+      const pct = e.target.value + "%";
+      document.getElementById("ba-before").style.width = pct;
+      document.getElementById("ba-knob").style.left = pct;
+    };
+
+    // Multi-Select Service Estimator
+    function recalcSalon() {
+      const active = [...document.querySelectorAll("#salon-picker .srv-toggle.active")];
+      const total = active.reduce((sum, el) => sum + Number(el.dataset.price), 0);
+      const mins = active.reduce((sum, el) => sum + Number(el.dataset.mins), 0);
+      document.getElementById("salon-est-price").textContent = "₹" + total.toLocaleString("en-IN");
+      document.getElementById("salon-est-time").textContent = mins ? `~${mins} mins` : "Select a service";
+    }
+
+    document.querySelectorAll("#salon-picker .srv-toggle").forEach(btn => {
+      btn.onclick = () => {
+        btn.classList.toggle("active");
+        recalcSalon();
+      };
+    });
+
+    function sendEstimateToBooking() {
+      const active = [...document.querySelectorAll("#salon-picker .srv-toggle.active")];
+      const names = active.map(el => el.dataset.name).join(", ") || "General Salon Visit";
+      const total = document.getElementById("salon-est-price").textContent;
+      document.getElementById("s-services").value = `${names} (Est. ${total})`;
+      document.getElementById("book").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function chooseStylist(stylistName) {
+      document.getElementById("s-stylist").value = stylistName;
+      document.getElementById("book").scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.getElementById("salon-form").onsubmit = (e) => {
+      e.preventDefault();
+      const name = document.getElementById("s-name").value.trim();
+      const phone = document.getElementById("s-phone").value.trim();
+      const services = document.getElementById("s-services").value.trim();
+      const stylist = document.getElementById("s-stylist").value;
+      const date = document.getElementById("s-date").value;
+      const time = document.getElementById("s-time").value;
+
+      const msg = `New Salon Appointment Booking:\n\n• Client: ${name}\n• Phone: ${phone}\n• Services: ${services}\n• Stylist: ${stylist}\n• Preferred Date: ${date}\n• Time Slot: ${time}`;
+      window.open(`https://wa.me/${SALON_WA}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    };
+  </script>
+</body>
+</html>
