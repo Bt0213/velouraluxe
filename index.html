@@ -1553,8 +1553,7 @@
 
     const getLogs = () => { try { return JSON.parse(localStorage.getItem(LOG_KEY) || "[]"); } catch { return []; } };
     const setLogs = a => localStorage.setItem(LOG_KEY, JSON.stringify(a));
-    const waText = e => [`New Salon Reservation (${e.id})`, "", `• Client: ${e.name}`, `• Phone: ${e.phone}`, `• Services: ${e.services}`, `• Stylist: ${e.stylist}`, `• Date: ${e.date}`, `• Slot: ${e.time}`, `• Notes: ${e.notes}`].join("
-");
+    const waText = e => [`New Salon Reservation (${e.id})`, "", `• Client: ${e.name}`, `• Phone: ${e.phone}`, `• Services: ${e.services}`, `• Stylist: ${e.stylist}`, `• Date: ${e.date}`, `• Slot: ${e.time}`, `• Notes: ${e.notes}`].join("\n");
 
     function renderLogs() {
       const items = getLogs();
